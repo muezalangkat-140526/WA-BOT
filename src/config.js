@@ -9,8 +9,22 @@ export const PROVIDER_BASE_URLS = {
   gemini: 'https://generativelanguage.googleapis.com/v1beta/openai/',
   deepseek: 'https://api.deepseek.com/v1',
   openrouter: 'https://openrouter.ai/api/v1',
+  nvidia: 'https://integrate.api.nvidia.com/v1',
+  mistral: 'https://api.mistral.ai/v1',
   gutsai: 'https://api.gutsai.id/v1',
   ollama: 'http://localhost:11434/v1',
+};
+
+export const PROVIDER_DEFAULT_MODELS = {
+  openai: 'gpt-4o-mini',
+  groq: 'openai/gpt-oss-120b',
+  gemini: 'gemini-2.5-flash',
+  deepseek: 'deepseek-chat',
+  openrouter: 'openrouter/free',
+  nvidia: 'meta/llama-3.3-70b-instruct',
+  mistral: 'mistral-small-latest',
+  gutsai: 'nemotron-3.5-lightning',
+  ollama: 'llama3',
 };
 
 const provider = (process.env.AI_PROVIDER || (process.env.AI_BASE_URL ? 'custom' : 'groq')).toLowerCase();
@@ -37,7 +51,7 @@ export const config = {
     provider,
     apiKey: process.env.AI_API_KEY || '',
     baseURL,
-    model: process.env.AI_MODEL || 'llama-3.3-70b-versatile',
+    model: process.env.AI_MODEL || PROVIDER_DEFAULT_MODELS[provider] || 'openai/gpt-oss-120b',
   },
 };
 
